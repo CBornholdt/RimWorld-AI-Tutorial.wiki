@@ -9,7 +9,7 @@ Parts 1 & 2 are straightforward and will be discussed first. The 3rd piece could
 
 ## Features First
 
-Before just rushing into code, its very important to have a strong grasp of your design. Having slime eat filth is grand as a initial thought, but immediately certain questions emerge
+Before just rushing into code, its very important to have a strong grasp of your design. Having slime eat filth is grand as a initial thought, but immediately certain design-level questions emerge
 1. What filth exactly will a slime eat?
 2. How will they eat it? Instantly? Over time?
 3. When and why will they eat it? (where in the ThinkTree and why is it being reached)
@@ -70,8 +70,15 @@ public class JobGiver_IngestFilth : ThinkNode_JobGiver
         foreach(var target in allFilth.Where(filth => 
                                 filth.Position.DistanceToSquared(resultFilth.Position) < 100))
             ingestFilth.AddQueuedTarget(TargetIndex.A, target);
-        ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
+
+        if(ingestFilth.targetQueueA.Count >= 5) //Copying Vanilla's approach
+            ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
+
         return ingestFilth;
     }
 }
 ```
+There are several pieces to this, and as a fully baked example there are numerous parameters that will fine tune this behavior. Of note however is the first statement, which drops pawns that are not slimes; this will dovetail with our ThinkTree implementation as its quite easy to add something to the ThinkTrees of all pawns, but quite difficult to do so for only a small subset. Hence it is often easier to perform the pawn filtering in the JobGiver itself.
+
+*NOTE* When writing JobGivers, pay attention to performance costs in evaluating that such a Job is not available ... JobGivers will often be called for more often when they aren't available then when they are
+
