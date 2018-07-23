@@ -64,7 +64,7 @@ public class JobGiver_IngestFilth : ThinkNode_JobGiver
             
 		Job ingestFilth = new Job(RimWorldBiomes.BiomeJobDefs.RWBIngestFilth);
 		foreach(var target in allFilth.Where(filth => filth.Position
-										.DistanceToSquared(resultFilth.Position) < 100))
+		                                                .DistanceToSquared(resultFilth.Position) < 100))
 			ingestFilth.AddQueuedTarget(TargetIndex.A, target);
 		ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
 		return ingestFilth;
