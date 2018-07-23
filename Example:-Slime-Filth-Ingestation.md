@@ -1,6 +1,6 @@
 # Cave Slimes As Vacuum Cleaners : Complete Pawn AI Example
 
-Lets say, for laughs, that you were a bunch of lazy troglodytes and needed local cave slime to wander around the map eating filth to keep things clean. Beyond issues of poor planning and/or management, there is obvious value to having slime eat filth. From a 10000-meter view, we must do the following
+Lets say, for laughs, that you were a bunch of lazy troglodytes and needed local cave slime to wander around the map eating filth just to keep the floor clean. Beyond issues of poor planning and/or management, there is obvious value to having slime eat filth. From a 10000-meter view, we must do the following
 1. Create a new pawn Job/JobDriver for the slime eating
 2. Create a new JobGiver to give that newly created job
 3. Insert that JobGiver into the appropriate pawn's ThinkTree
