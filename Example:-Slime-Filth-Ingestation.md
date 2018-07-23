@@ -37,36 +37,36 @@ A job can be passed up to 3 parameters (TargetA, TargetB, and TargetC), nonethel
 ```csharp
 public class JobGiver_IngestFilth : ThinkNode_JobGiver
 {
-	private readonly int MAX_SEARCH_DISTANCE = 200;
+    private readonly int MAX_SEARCH_DISTANCE = 200;
 
-	protected override Job TryGiveJob(Pawn pawn)
-	{
-		if(pawn.kindDef != StupidCaveCreatureDefs.RWBSlime)
-			return null;
+    protected override Job TryGiveJob(Pawn pawn)
+    {
+        if(pawn.kindDef != StupidCaveCreatureDefs.RWBSlime)
+            return null;
 
-		var allFilth = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.Filth);
-		float minDistance = MAX_SEARCH_DISTANCE * MAX_SEARCH_DISTANCE;
-		Thing resultFilth = null;
+        var allFilth = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.Filth);
+        float minDistance = MAX_SEARCH_DISTANCE * MAX_SEARCH_DISTANCE;
+        Thing resultFilth = null;
         
-		foreach(var filth in allFilth) {
-			float distance = filth.Position.DistanceToSquared(pawn.Position);
-			if(distance < minDistance 
+        foreach(var filth in allFilth) {
+            float distance = filth.Position.DistanceToSquared(pawn.Position);
+            if(distance < minDistance 
                 && pawn.CanReach(filth.Position, PathEndMode.OnCell, Danger.Some)) {
-				minDistance = distance;
-				resultFilth = filth;
-				if(distance < 25)   //If within 5 cells just go for it
-					break;
-			}
-		}
+                minDistance = distance;
+                resultFilth = filth;
+                if(distance < 25)   //If within 5 cells just go for it
+                    break;
+            }
+        }
 
-		if(resultFilth == null)
-			return null;
+        if(resultFilth == null)
+            return null;
             
-		Job ingestFilth = new Job(RimWorldBiomes.BiomeJobDefs.RWBIngestFilth);
-		foreach(var target in allFilth.Where(filth => 
-                                          filth.Position.DistanceToSquared(resultFilth.Position) < 100))
-			ingestFilth.AddQueuedTarget(TargetIndex.A, target);
-		ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
-		return ingestFilth;
-	}
+        Job ingestFilth = new Job(RimWorldBiomes.BiomeJobDefs.RWBIngestFilth);
+        foreach(var target in allFilth.Where(filth => 
+                                filth.Position.DistanceToSquared(resultFilth.Position) < 100))
+            ingestFilth.AddQueuedTarget(TargetIndex.A, target);
+        ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
+        return ingestFilth;
+    }
 }```
