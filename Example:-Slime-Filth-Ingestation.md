@@ -29,9 +29,13 @@ Here, the Job is to go and eat filth: so the only question for that Job is *what
 
 ## Target Queues
 
-A job can be passed up to 3 parameters (TargetA, TargetB, and TargetC), nonetheless it is possible to pass more than 3. It can accept 3 *types* of parameters, or it can accept a queue of targets in the stead of one of those parameters.  The job will then utilize special Toils/logic to pop the top queue element and process until empty. One advantage of using queues instead of launching numerous smaller jobs is continuity of action (and some performance efficiency); the pawn will move seamlessly between targets including if the targets are interrupted by another entity. Otherwise it would be possible for the target to be interrupted/destroyed/eaten by another slime during transit, which fails the job causing the slime to then re-evaluate their ThinkTree for another job (as their current job failed).
+A job can be passed up to 3 parameters (TargetA, TargetB, and TargetC), nonetheless it is possible to pass more than 3. It can accept 3 *types* of parameters, or it can accept a queue of targets in the stead of one of those parameters.  The job will then utilize special Toils/logic to pop the top queue element and process until empty. 
+
+The core advantage of using queues instead of launching numerous smaller jobs is continuity of action (and some performance efficiency); the pawn will reserve as many items in the queue as possible, then move seamlessly between those reserved targets. This approach limits interruptions to the pawn behavior, and enables actions to be taken against a collection of Things instead of just one (as seen when forced ordered to clean, a pawn will also remove nearby filth as well).
 
 *NOTE* If you want a set of Targets to be performed in a certain order, use TargetQueues 
+
+*NOTE* If the action is being taken against a group/collection of Things, use TargetQueues
 
 ## JobGiver
 ```csharp
@@ -69,4 +73,5 @@ public class JobGiver_IngestFilth : ThinkNode_JobGiver
         ingestFilth.targetQueueA.SortBy(target => target.Cell.DistanceToSquared(pawn.Position));    
         return ingestFilth;
     }
-}```
+}
+```
