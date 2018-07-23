@@ -79,7 +79,7 @@ public class JobGiver_IngestFilth : ThinkNode_JobGiver
     }
 }
 ```
-There are several pieces to this, and as a fully baked example there are numerous parameters that will fine tune this behavior. Of note however is the first statement, which drops pawns that are not slimes; this will dovetail with our ThinkTree implementation as its quite easy to add something to the ThinkTrees of all pawns, but quite difficult to do so for only a small subset. Hence it is often easier to perform the pawn filtering in the JobGiver itself.
+There are several pieces to this, and as a fully baked example numerous parameters exist to fine tune this behavior. Of note however is the first statement, which drops pawns that are not slimes; this will dovetail with our ThinkTree implementation as its quite easy to add something to the ThinkTrees of all pawns, but quite difficult to do so for only a small subset. Hence it is often easier to perform the pawn filtering in the JobGiver itself.
 
 *NOTE* When writing JobGivers, pay attention to performance costs in evaluating that such a Job is not available ... JobGivers will often be called for more often when they aren't available then when they are
 
