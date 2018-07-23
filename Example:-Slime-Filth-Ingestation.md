@@ -39,6 +39,7 @@ The core advantage of using queues instead of launching numerous smaller jobs is
 
 ## JobGiver
 ```csharp
+//null return means no job is available
 public class JobGiver_IngestFilth : ThinkNode_JobGiver
 {
     private readonly int MAX_SEARCH_DISTANCE = 200;
