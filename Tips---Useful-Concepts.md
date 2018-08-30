@@ -35,3 +35,6 @@ As above, but colonist was harmed in the last 900 ticks | StoryDanger.High
 Any AI lord that is presently in LordToil_AssaultColony | StoryDanger.High
 
 Note, that if you wish to have the presence of a Lord to influence the StoryDanger, they must possess either the `LordToil_AssaultColony` or the `DangerWatcher.DangerRating` property will need to be patched.
+
+## Stances
+Certain pawn state that occurs on the tick-level is captured by stances, specifically whether that pawn is actively performing something (Busy), whether they are moving (Mobile), whether they are preparing to do something (WarmUp), and whether they are recovering from doing something (Cooldown). This can influence how pawns respond to immediate actions or events.
