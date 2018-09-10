@@ -15,3 +15,11 @@ There is no easy way to get all Things with a ThingComp, this requires first fin
 Tables are defined via surfaceType or their containing a CompGatherSpot - map.listerThings
 
 If items are generally available - map.itemAvailability can be useful
+
+# Buildings
+
+Looking for all buildings capable of performing a particular recipeDef *recipe* on map *map*
+```csharp
+var potentialLocations = recipe.AllRecipeUsers.Where(thingDef => thingDef.IsBuildingArtificial)
+			       .SelectMany(thingDef => map.listerThings.ThingsOfDef(thingDef))
+```
