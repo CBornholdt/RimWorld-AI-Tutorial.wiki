@@ -38,3 +38,6 @@ Note, that if you wish to have the presence of a Lord to influence the StoryDang
 
 ## Stances
 Certain pawn state that occurs on the tick-level is captured by stances, specifically whether that pawn is actively performing something (Busy), whether they are moving (Mobile), whether they are preparing to do something (WarmUp), and whether they are recovering from doing something (Cooldown). This can influence how pawns respond to immediate actions or events.
+
+## Effecters
+Effecters represent an effect, some external pawn action accompanied with visuals/sound. In some manner it can be considered a Toil enhancement, as the extension methods toil.WithEffect add adjustments to that toil's PreTickAction and FinishActions such that the Effecter is created, then ticks with the Toil, and finally is removed when that Toil ends.
