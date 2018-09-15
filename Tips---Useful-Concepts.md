@@ -41,3 +41,18 @@ Certain pawn state that occurs on the tick-level is captured by stances, specifi
 
 ## Effecters
 Effecters represent an effect, some external pawn action accompanied with visuals/sound. In some manner it can be considered a Toil enhancement, as the extension methods toil.WithEffect add adjustments to that toil's PreTickAction and FinishActions such that the Effecter is created, then ticks with the Toil, and finally is removed when that Toil ends.
+
+## Terrain Affordances and Properties
+Terrain affordances specify what can done on any particular terrain cell. The current list of affordances is
+
+Affordance | Property
+--- | ---
+Light | TODO
+Medium | Capable of moderate structures
+Heavy |  TODO
+GrowSoil | Whether plants can be grown
+Diggable | Whether that terrain is diggable
+SmoothableStone | Whether that terrain can be smoothed
+MovingFluid | River or other
+
+To check whether a particular Terrain is wet, check `TerrainDef.driesTo != null`
